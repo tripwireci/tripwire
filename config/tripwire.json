@@ -7,13 +7,25 @@
   "fromEmail": "Tripwire <hello@tripwireci.com>",
   "actionRef": "tripwireci/tripwire@v1",
   "checkout": {
-    "solo": "https://checkout.tripwireci.com/solo",
-    "team": "https://checkout.tripwireci.com/team"
+    "solo": "https://buy.stripe.com/dRm00jcXQ9lp1pD36ecQU0i",
+    "team": "https://buy.stripe.com/6oU3cve1UdBFgkx6iqcQU0j"
   },
   "plans": {
-    "free": { "label": "Free Public", "price": "£0", "repoLimit": 0 },
-    "solo": { "label": "Solo", "price": "£12/mo", "repoLimit": 10 },
-    "team": { "label": "Team", "price": "£39/mo", "repoLimit": 50 }
+    "free": {
+      "label": "Free Public",
+      "price": "£0",
+      "repoLimit": 0
+    },
+    "solo": {
+      "label": "Solo",
+      "price": "£12/mo",
+      "repoLimit": 10
+    },
+    "team": {
+      "label": "Team",
+      "price": "£39/mo",
+      "repoLimit": 50
+    }
   },
   "refundWindowDays": 30,
   "staleAfterHours": 72

@@ -26,9 +26,9 @@ SOLO_REPO_LIMIT = "10"
 TEAM_REPO_LIMIT = "50"
 FEED_REQUIRE_KEY = "false"         # "true" gates the raw JSON feeds to Team keys
 
-# Optional price IDs if lookup keys are not solo, team or tripwire_<plan>_monthly
-# STRIPE_SOLO_PRICE_ID = "price_..."
-# STRIPE_TEAM_PRICE_ID = "price_..."
+# Stripe price IDs for plan matching (lookup keys tripwire_<plan>_monthly also match)
+STRIPE_SOLO_PRICE_ID = "price_1UoBbxE1NFoGXyI9itpJIrhB"
+STRIPE_TEAM_PRICE_ID = "price_1UoBbxE1NFoGXyI9KvqZXQe9"
 
 # Secrets (set with `wrangler secret put <NAME>`):
 #   STRIPE_WEBHOOK_SECRET  whsec_...

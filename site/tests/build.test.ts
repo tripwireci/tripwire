@@ -31,7 +31,7 @@ describe('site build', () => {
     expect(html).toContain('<span class="num">13</span>');
     expect(html).toContain('uses: tripwireci/tripwire@v1');
     expect(html).toContain('licence-key: ${{ secrets.TRIPWIRE_LICENCE_KEY }}');
-    for (const s of ['Free Public', '£12/mo', '£39/mo', 'https://checkout.tripwireci.com/solo', 'https://checkout.tripwireci.com/team']) {
+    for (const s of ['Free Public', '£12/mo', '£39/mo', 'https://buy.stripe.com/dRm00jcXQ9lp1pD36ecQU0i', 'https://buy.stripe.com/6oU3cve1UdBFgkx6iqcQU0j']) {
       expect(html).toContain(s);
     }
     expect(html).toContain('Does my code leave the runner?');
