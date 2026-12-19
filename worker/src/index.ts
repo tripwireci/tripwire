@@ -12,7 +12,7 @@ import {
   type LicenceRecord,
   type Plan,
 } from './licences.ts';
-import { timingSafeEqualHex, hmacSha256Hex, verifyStripeSignature, WebhookSignatureError } from './stripe.ts';
+import { timingSafeEqualHex, hmacSha256Hex, signStripePayload, verifyStripeSignature, WebhookSignatureError } from './stripe.ts';
 
 const FEED_FILES: Record<string, { type: string; gated: boolean }> = {
   'bundle.json': { type: 'application/json; charset=utf-8', gated: false },
@@ -98,6 +98,7 @@ async function handleFeed(req: Request, env: Env, name: string): Promise<Respons
 // ------------------------------------------------------------------ Stripe
 
 interface StripeEvent {
+  livemode?: boolean;
   created: number;
   id: string;
   type: string;
@@ -157,7 +158,31 @@ async function revoke(env: Env, rec: LicenceRecord, reason: string): Promise<Lic
   return updated;
 }
 
-export async function handleStripeEvent(env: Env, event: StripeEvent): Promise<Record<string, unknown>> {
+async function sendPaymentAlert(env: Env, url: string, secret: string, event: StripeEvent, rec: LicenceRecord) {
+  try {
+    const session = event.data.object;
+    const body = JSON.stringify({
+      event: event.type,
+      livemode: true,
+      plan: rec.plan,
+      amount_total: session.amount_total ?? null,
+      currency: session.currency ?? null,
+      customer_email: rec.email,
+      licence_id: rec.subscription_id,
+    });
+    const signature = await signStripePayload(body, secret, Math.floor(nowMs(env) / 1000));
+    const response = await (env.FETCH ?? fetch)(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'Stripe-Signature': signature },
+      body,
+    });
+    if (!response.ok) console.error('Payment alert declined', response.status);
+  } catch {
+    console.error('Payment alert failed');
+  }
+}
+
+export async function handleStripeEvent(env: Env, event: StripeEvent, ctx?: ExecutionContext): Promise<Record<string, unknown>> {
   const obj = event.data.object;
   const kv = env.LICENCES_KV;
   const now = iso(nowMs(env));
@@ -221,6 +246,12 @@ export async function handleStripeEvent(env: Env, event: StripeEvent): Promise<R
       };
       await putLicence(kv, rec);
       if (email) await notify(env, () => sendEmail(env, welcomeEmail(env, email, rec.key, plan)), `welcome-${subId}`);
+      const { FIRST_PAYMENT_ALERT_URL: url, FIRST_PAYMENT_ALERT_SECRET: secret } = env;
+      if (event.livemode === true && url && secret) {
+        const alert = sendPaymentAlert(env, url, secret, event, rec);
+        if (ctx) ctx.waitUntil(alert);
+        else void alert;
+      }
       return { handled: event.type, key_issued: true, plan };
     }
 
@@ -265,7 +296,7 @@ export async function handleStripeEvent(env: Env, event: StripeEvent): Promise<R
   }
 }
 
-async function handleStripeWebhook(req: Request, env: Env): Promise<Response> {
+async function handleStripeWebhook(req: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
   const raw = await req.text();
   try {
     await verifyStripeSignature(raw, req.headers.get('stripe-signature'), env.STRIPE_WEBHOOK_SECRET, Math.floor(nowMs(env) / 1000));
@@ -281,7 +312,7 @@ async function handleStripeWebhook(req: Request, env: Env): Promise<Response> {
   }
   if (!event?.id || !event?.type || !event?.data?.object) return json({ error: 'invalid event' }, 400);
   if (!Number.isSafeInteger(event.created) || event.created <= 0) return json({ error: 'invalid timestamp' }, 400);
-  const result = await handleStripeEvent(env, event);
+  const result = await handleStripeEvent(env, event, ctx);
   return json({ received: true, ...result });
 }
 
@@ -376,7 +407,7 @@ export async function queueSupportEmail(message: ForwardableEmailMessage, env: E
 // ------------------------------------------------------------------ router
 
 export default {
-  async fetch(req: Request, env: Env, _ctx?: ExecutionContext): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     try {
@@ -387,7 +418,7 @@ export default {
       if ((req.method === 'GET' || req.method === 'HEAD') && path.startsWith('/feed/')) {
         return await handleFeed(req, env, path.slice('/feed/'.length));
       }
-      if (req.method === 'POST' && path === '/webhooks/stripe') return await handleStripeWebhook(req, env);
+      if (req.method === 'POST' && path === '/webhooks/stripe') return await handleStripeWebhook(req, env, ctx);
       if (path.startsWith('/admin/')) {
         if (!await adminAuthorised(req, env)) return json({ error: 'unauthorised' }, 401);
         if (req.method === 'GET' && path === '/admin/support/queue') return await listSupport(env);

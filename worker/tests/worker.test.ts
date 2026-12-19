@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import worker, { extractTextBody } from '../src/index.ts';
 import { generateLicenceKey, isWellFormedKey, putLicence, type LicenceRecord } from '../src/licences.ts';
 import { parseSignatureHeader, signStripePayload, verifyStripeSignature } from '../src/stripe.ts';
@@ -378,5 +378,89 @@ describe('Payment Link checkout without a Stripe key', () => {
       }), created: NOW + days });
       expect(Date.parse((await verify()).expires_at)).toBe((NOW + Math.max(32, days) * 86400) * 1000);
     }
+  });
+});
+
+describe('first payment alert', () => {
+  function setup(lookup = false) {
+    const tasks: Promise<unknown>[] = [];
+    const posts: RequestInit[] = [];
+    const env = makeEnv({
+      FIRST_PAYMENT_ALERT_SECRET: crypto.randomUUID(),
+      FIRST_PAYMENT_ALERT_URL: crypto.randomUUID(),
+      STRIPE_SECRET_KEY: lookup ? crypto.randomUUID() : undefined,
+      STRIPE_TEAM_PRICE_ID: 'price_x',
+      FETCH: async (url, init) => {
+        if (url === env.FIRST_PAYMENT_ALERT_URL) posts.push(init!);
+        return Response.json({ id: 'sub_x', current_period_end: NOW + 3600,
+          items: { data: [{ price: { id: 'price_x' } }] } });
+      },
+    });
+    const event = { ...evt('checkout.session.completed', {
+      mode: 'subscription', payment_status: 'paid', subscription: 'sub_x',
+      ...(lookup ? {} : { metadata: { plan: 'solo' }, amount_total: 1200, currency: 'gbp',
+        customer_email: env.SUPPORT_EMAIL }),
+    }), livemode: true };
+    async function deliver() {
+      const body = JSON.stringify(event);
+      const signature = await signStripePayload(body, env.STRIPE_WEBHOOK_SECRET, NOW);
+      return worker.fetch(new Request(BASE + '/webhooks/stripe', {
+        method: 'POST', body, headers: { 'Stripe-Signature': signature },
+      }), env, { waitUntil: task => tasks.push(task) });
+    }
+    return { env, event, deliver, tasks, posts };
+  }
+
+  it.each([true, false])('signs only the first issue with lookup %s', async lookup => {
+    const { env, deliver, tasks, posts } = setup(lookup);
+    expect(await (await deliver()).json()).toMatchObject({ key_issued: true });
+    expect(await (await deliver()).json()).toMatchObject({ duplicate: true });
+    await Promise.all(tasks);
+    expect(posts).toHaveLength(1);
+    const post = posts[0]!;
+    expect(post.method).toBe('POST');
+    const headers = new Headers(post.headers);
+    expect(headers.get('content-type')).toBe('application/json');
+    const body = String(post.body);
+    await verifyStripeSignature(body, headers.get('stripe-signature'), env.FIRST_PAYMENT_ALERT_SECRET!, NOW);
+    expect(JSON.parse(body)).toEqual({
+      event: 'checkout.session.completed', livemode: true, licence_id: 'sub_x',
+      plan: lookup ? 'team' : 'solo', amount_total: lookup ? null : 1200,
+      currency: lookup ? null : 'gbp', customer_email: lookup ? null : env.SUPPORT_EMAIL,
+    });
+    expect(body).not.toContain(await env.LICENCES_KV.get('sub:sub_x'));
+  });
+
+  it.each(['url', 'secret', 'ignored', 'test', 'other'])('skips %s', async reason => {
+    const { env, event, deliver, tasks, posts } = setup();
+    if (reason === 'url') delete env.FIRST_PAYMENT_ALERT_URL;
+    if (reason === 'secret') delete env.FIRST_PAYMENT_ALERT_SECRET;
+    if (reason === 'ignored') event.data.object.payment_status = 'unpaid';
+    if (reason === 'test') event.livemode = false;
+    if (reason === 'other') event.type = 'invoice.created';
+    expect((await deliver()).status).toBe(200);
+    expect(tasks).toHaveLength(0);
+    expect(posts).toHaveLength(0);
+  });
+
+  it('responds while delivery is pending', async () => {
+    const { env, deliver, tasks } = setup(true);
+    const lookup = env.FETCH!;
+    env.FETCH = (url, init) => url === env.FIRST_PAYMENT_ALERT_URL ? new Promise<Response>(() => {}) : lookup(url, init);
+    expect((await deliver()).status).toBe(200);
+    expect(tasks).toHaveLength(1);
+  });
+
+  it('handles rejection without a context', async () => {
+    const { env, event } = setup(true);
+    const lookup = env.FETCH!;
+    let started = false;
+    env.FETCH = async (url, init) => {
+      if (url !== env.FIRST_PAYMENT_ALERT_URL) return lookup(url, init);
+      started = true;
+      throw new Error();
+    };
+    expect((await webhook(env, event)).body.key_issued).toBe(true);
+    await vi.waitFor(() => expect(started).toBe(true));
   });
 });

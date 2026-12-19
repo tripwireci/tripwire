@@ -168,3 +168,11 @@ it('resolves past replacements on model pages while preserving the original sign
   const raw = JSON.parse(readFileSync(join(outDir, 'data/deprecations.json'), 'utf8'));
   expect(raw.entries[1].replacement).toBe('text-davinci-003');
 });
+
+it('lists the Action and feed URLs in llms.txt', () => {
+  const content = read('llms.txt');
+  expect(content).toContain('uses: tripwireci/tripwire@v1');
+  for (const file of ['bundle.json', 'bundle.sig', 'deprecations.json', 'licence-flips.json', 'public-key.pem']) {
+    expect(content).toContain(loadConfig({}).apiUrl + '/feed/' + file);
+  }
+});

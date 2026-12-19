@@ -104,6 +104,40 @@ export function buildSite(opts: BuildOptions): { pages: string[]; outDir: string
 
   mkdirSync(join(outDir, 'assets'), { recursive: true });
   copyFileSync(join(SRC_DIR, 'style.css'), join(outDir, 'assets', 'style.css'));
+  for (const file of readdirSync(join(SRC_DIR, '../assets-root'))) {
+    copyFileSync(join(SRC_DIR, '../assets-root', file), join(outDir, file));
+  }
+  writeFileSync(join(outDir, 'llms.txt'), `# Tripwire
+
+Tripwire warns in CI before an LLM model ID reaches its published shutdown date.
+It also warns when a pinned dependency version is at or past a published licence change on npm, PyPI or crates.io.
+
+GitHub Action: \`uses: ${cfg.actionRef}\`
+
+## Documentation
+
+- [Docs](${cfg.siteUrl}/docs/)
+- [Signature verification](${cfg.siteUrl}/docs/#signature-verification)
+- [Models](${cfg.siteUrl}/models/)
+- [Licences](${cfg.siteUrl}/licences/)
+
+## Signed feeds
+
+- [Bundle](${cfg.apiUrl}/feed/bundle.json)
+- [Signature](${cfg.apiUrl}/feed/bundle.sig)
+- [Model deprecations](${cfg.apiUrl}/feed/deprecations.json)
+- [Licence changes](${cfg.apiUrl}/feed/licence-flips.json)
+- [Public key](${cfg.apiUrl}/feed/public-key.pem)
+- [Public key copy](${cfg.siteUrl}/data/public-key.pem)
+
+## Updates
+
+- [Sitemap](${cfg.siteUrl}/sitemap.xml)
+- [RSS](${cfg.siteUrl}/feed.xml)
+
+Support: ${cfg.supportEmail}
+`);
+
 
   writeFileSync(join(outDir, 'feed.xml'), rssFeed(cfg, data));
   writeFileSync(join(outDir, 'sitemap.xml'), sitemap(cfg, pages.map((p) => p.path), data.generatedAt.slice(0, 10)));

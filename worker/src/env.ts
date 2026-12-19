@@ -37,6 +37,8 @@ export interface ExecutionContext {
 }
 
 export interface Env {
+  FIRST_PAYMENT_ALERT_URL?: string;
+  FIRST_PAYMENT_ALERT_SECRET?: string;
   LICENCES_KV: KVNamespace;
   FEED_BUCKET: R2Bucket;
   SITE_URL: string;
