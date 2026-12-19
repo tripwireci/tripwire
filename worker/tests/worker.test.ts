@@ -277,7 +277,7 @@ describe('support email queue', () => {
 it('rejects invalid checkouts regardless of metadata and amount', async () => {
   const env = makeEnv();
   for (const invalid of [{ mode: 'payment' }, { payment_status: 'unpaid' }, { subscription: null },
-    { subscription: subscription('sub_x', 'other_team') }, { subscription: 'sub_x' }]) {
+    { subscription: subscription('sub_x', 'other_team') }, { subscription: 'sub_' }]) {
     const result = await webhook(env, evt('checkout.session.completed', {
       mode: 'subscription', payment_status: 'paid', subscription: subscription('sub_x'),
       metadata: { plan: 'team' }, amount_total: 3900, ...invalid,
@@ -330,4 +330,53 @@ it('validates the entire acknowledgement before deleting anything', async () => 
   }
   expect(await env.LICENCES_KV.get('support:' + id)).toBe('{}');
   expect((await call(env, '/admin/support/queue', { headers: { authorization: 'Bearer admin-tokex' } })).res.status).toBe(401);
+});
+
+describe('Payment Link checkout without a Stripe key', () => {
+  const session = { mode: 'subscription', subscription: 'sub_link', payment_status: 'paid' };
+
+  it.each([
+    ['solo', { metadata: { plan: 'solo' }, amount_total: 3900, currency: 'gbp' }],
+    ['team', { metadata: { plan: 'team' } }],
+    ['solo', { amount_total: 1200, currency: 'GBP' }],
+    ['team', { amount_total: 3900, currency: 'gbp' }],
+  ] as const)('issues %s from %j', async (plan, fields) => {
+    const env = makeEnv();
+    const result = await webhook(env, evt('checkout.session.completed', { ...session, ...fields }));
+    expect(result.body).toMatchObject({ key_issued: true, plan });
+  });
+
+  it.each([
+    { amount_total: 100, currency: 'gbp' },
+    { amount_total: 1200, currency: 'gbp', metadata: { plan: 'Solo' } },
+    { amount_total: 3900, currency: 'usd' },
+  ])('ignores unresolved plans %j', async fields => {
+    const env = makeEnv();
+    const result = await webhook(env, evt('checkout.session.completed', { ...session, ...fields }));
+    expect(result.body).toMatchObject({ handled: 'ignored', key_issued: false });
+    expect(env.LICENCES_KV.store.size).toBe(0);
+  });
+
+  it('emails one valid key and extends its expiry at renewal', async () => {
+    const env = makeEnv();
+    const checkout = evt('checkout.session.completed', {
+      ...session, metadata: { plan: 'solo' }, customer_details: { email: 'buyer@customer.example' },
+      customer_email: 'billing@customer.example',
+    });
+    await webhook(env, checkout);
+    const key = await env.LICENCES_KV.get('sub:sub_link');
+    expect((await webhook(env, checkout)).body.duplicate).toBe(true);
+    expect(await env.LICENCES_KV.get('sub:sub_link')).toBe(key);
+    expect(env.sent).toHaveLength(1);
+    expect(env.sent[0]).toMatchObject({ body: { to: ['buyer@customer.example'], text: expect.stringContaining(key!) } });
+    const verify = async () => (await call(env, '/verify?key=' + key)).body;
+    expect(await verify()).toMatchObject({ valid: true, status: 'active' });
+    expect(Date.parse((await verify()).expires_at)).toBe((NOW + 32 * 86400) * 1000);
+    for (const days of [30, 61]) {
+      await webhook(env, { ...evt('customer.subscription.updated', {
+        ...subscription('sub_link'), current_period_end: NOW + days * 86400,
+      }), created: NOW + days });
+      expect(Date.parse((await verify()).expires_at)).toBe((NOW + Math.max(32, days) * 86400) * 1000);
+    }
+  });
 });

@@ -120,6 +120,15 @@ function planFromSubscription(env: Env, sub: Record<string, any>): Plan | null {
   return null;
 }
 
+function planFromCheckout(env: Env, session: Record<string, any>): Plan | null {
+  const plan = session.metadata?.plan;
+  if (plan !== undefined) return plan === 'solo' || plan === 'team' ? plan : null;
+  if (typeof session.currency !== 'string' || session.currency.toLowerCase() !== env.CURRENCY.toLowerCase()) return null;
+  if (session.amount_total === Number(env.PRICE_SOLO_AMOUNT)) return 'solo';
+  if (session.amount_total === Number(env.PRICE_TEAM_AMOUNT)) return 'team';
+  return null;
+}
+
 function ignored(reason: string) {
   console.warn('Ignoring Stripe event', reason);
   return { handled: 'ignored', key_issued: false };
@@ -166,25 +175,37 @@ export async function handleStripeEvent(env: Env, event: StripeEvent): Promise<R
           || !['paid', 'no_payment_required'].includes(obj.payment_status)) return ignored('invalid checkout');
       if (await licenceForSubscription(kv, subId)) return duplicate;
       let sub = obj.subscription;
-      if (!sub.items?.data?.[0]?.price || (!periodEnd(sub) && env.STRIPE_SECRET_KEY)) {
-        if (!env.STRIPE_SECRET_KEY) return ignored('missing subscription credentials');
-        const response = await (env.FETCH ?? fetch)(`https://api.stripe.com/v1/subscriptions/${subId}`, {
-          headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY },
-        });
-        if (!response.ok) {
-          console.error('Subscription lookup failed', response.status);
-          throw new Error('Subscription lookup failed');
+      const sessionOnly = typeof sub === 'string' && !env.STRIPE_SECRET_KEY;
+      let plan: Plan | null;
+      let expiry: string;
+      if (sessionOnly) {
+        plan = planFromCheckout(env, obj);
+        if (!plan) return ignored('unknown plan');
+        // Allow time for the first monthly renewal to arrive.
+        expiry = iso((event.created + 32 * 86400) * 1000);
+      } else {
+        if (!sub.items?.data?.[0]?.price || (!periodEnd(sub) && env.STRIPE_SECRET_KEY)) {
+          if (!env.STRIPE_SECRET_KEY) return ignored('missing subscription credentials');
+          const response = await (env.FETCH ?? fetch)(`https://api.stripe.com/v1/subscriptions/${subId}`, {
+            headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY },
+          });
+          if (!response.ok) {
+            console.error('Subscription lookup failed', response.status);
+            throw new Error('Subscription lookup failed');
+          }
+          sub = await response.json();
         }
-        sub = await response.json();
+        if (sub?.id !== subId || (sub.status && !['active', 'trialing'].includes(sub.status)))
+          return ignored('invalid subscription');
+        plan = planFromSubscription(env, sub);
+        if (!plan) return ignored('unknown price');
+        expiry = periodEnd(sub) ?? iso(event.created * 1000 + 31 * 86400000);
       }
-      if (sub?.id !== subId || (sub.status && !['active', 'trialing'].includes(sub.status)))
-        return ignored('invalid subscription');
-      const plan = planFromSubscription(env, sub);
-      if (!plan) return ignored('unknown price');
-      const expiry = periodEnd(sub) ?? iso(event.created * 1000 + 31 * 86400000);
       if (Date.parse(expiry) <= nowMs(env)) return ignored('expired subscription');
       if (!await claim()) return duplicate;
-      const email: string | null = obj.customer_details?.email ?? obj.customer_email ?? null;
+      const email: string | null = sessionOnly
+        ? obj.customer_details?.email || obj.customer_email || null
+        : obj.customer_details?.email ?? obj.customer_email ?? null;
       const rec: LicenceRecord = {
         key: generateLicenceKey(),
         plan,
@@ -226,11 +247,13 @@ export async function handleStripeEvent(env: Env, event: StripeEvent): Promise<R
       }
       const mapped = status === 'trialing' ? 'trialing' : status === 'past_due' ? 'past_due' : 'active';
       const plan = planFromSubscription(env, obj) ?? rec.plan;
+      const end = periodEnd(obj);
+      const shorter = end && rec.expires_at && Date.parse(end) < Date.parse(rec.expires_at);
       await putLicence(kv, {
         ...rec,
         plan,
         status: rec.status === 'revoked' && status !== 'active' ? 'revoked' : mapped,
-        expires_at: periodEnd(obj) ?? rec.expires_at,
+        expires_at: shorter && plan === rec.plan ? rec.expires_at : end ?? rec.expires_at,
         repo_limit: repoLimit(env, plan),
         updated_at: now,
       });
