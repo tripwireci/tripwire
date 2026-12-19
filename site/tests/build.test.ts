@@ -25,6 +25,33 @@ describe('site build', () => {
     }
   });
 
+  it('includes canonical and social metadata on every page', () => {
+    for (const path of pages) {
+      const head = read(path.endsWith('/') ? path + 'index.html' : path).split('</head>')[0];
+      expect(head, path).toContain('<link rel="canonical" href="');
+      expect(head, path).toContain('<meta name="twitter:card" content="summary">');
+      for (const field of ['title', 'description']) {
+        const value = head.match(new RegExp(`property="og:${field}" content="([^"]+)"`))?.[1];
+        expect(value, path).toBeTruthy();
+        expect(head, path).toContain(`name="twitter:${field}" content="${value}"`);
+      }
+    }
+  });
+
+  it('publishes structured data for the homepage, datasets, documentation and archives', () => {
+    const schema = (path: string) => JSON.parse(
+      read(path + 'index.html').match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1] ?? '',
+    );
+    expect(schema('/')['@type']).toBe('SoftwareApplication');
+    for (const path of ['/models/', '/licences/']) {
+      expect(schema(path)).toMatchObject([{ '@type': 'Dataset' }, { '@type': 'BreadcrumbList' }]);
+    }
+    for (const path of pages.filter((p) => p.startsWith('/breaking/'))) {
+      expect(schema(path)).toMatchObject([{ '@type': 'CollectionPage' }, { '@type': 'BreadcrumbList' }]);
+    }
+    expect(schema('/docs/')).toMatchObject([{ '@type': 'TechArticle' }, { '@type': 'FAQPage' }]);
+  });
+
   it('landing page has value prop, live stats, quickstart, pricing and FAQ', () => {
     const html = read('index.html');
     expect(html).toContain('Fail CI before a model shutdown');

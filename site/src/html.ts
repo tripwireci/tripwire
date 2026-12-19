@@ -59,6 +59,11 @@ export function layout(cfg: SiteConfig, opts: PageOptions): string {
 <link rel="canonical" href="${h(canonical)}">
 <link rel="alternate" type="application/rss+xml" title="${h(cfg.brand)} feed" href="/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
+<meta property="og:site_name" content="${h(cfg.brand)}">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${h(opts.title)}">
+<meta name="twitter:description" content="${h(opts.description)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${h(opts.title)}">
 <meta property="og:description" content="${h(opts.description)}">

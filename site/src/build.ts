@@ -46,18 +46,21 @@ function localise(text: string, cfg: SiteConfig): string {
     .replace(/(?:tripwire-example\/tripwire-action|tripwireci\/tripwire)@v1/g, cfg.actionRef);
 }
 
-function renderDocs(docsDir: string, cfg: SiteConfig): { html: string; toc: Heading[]; faq: string } {
+function renderDocs(docsDir: string, cfg: SiteConfig): { html: string; toc: Heading[]; faq: string; docsFaq: string } {
   const headings: Heading[] = [];
   const parts: string[] = [];
   let faq = '';
+  let docsFaq = '';
   const files = existsSync(docsDir) ? readdirSync(docsDir).filter((f) => f.endsWith('.md')) : [];
   const ordered = [...DOC_ORDER.filter((f) => files.includes(f)), ...files.filter((f) => !DOC_ORDER.includes(f)).sort()];
   for (const f of ordered) {
     const md = localise(readFileSync(join(docsDir, f), 'utf8'), cfg);
-    parts.push(`<section class="doc">${renderMarkdown(md, headings)}</section>`);
+    const section = renderMarkdown(md, headings);
+    if (f === 'faq.md') docsFaq = section;
+    parts.push(`<section class="doc">${section}</section>`);
     if (f === 'faq.md') faq = renderMarkdown(md.replace(/^#\s.*$/m, '').replace(/^##\s/gm, '### '));
   }
-  return { html: parts.join('\n'), toc: headings.filter((x) => x.level === 1), faq };
+  return { html: parts.join('\n'), toc: headings.filter((x) => x.level === 1), faq, docsFaq };
 }
 
 function writePage(outDir: string, page: Page): string {
@@ -74,7 +77,7 @@ export function buildPages(cfg: SiteConfig, data: SiteData, docsDir: string): Pa
     modelsIndex(cfg, data),
     licencesIndex(cfg, data),
     breakingIndex(cfg, data),
-    docsPage(cfg, docs.html, docs.toc),
+    docsPage(cfg, docs.html, docs.toc, docs.docsFaq),
     notFoundPage(cfg),
   ];
   const seenModels = new Set<string>();

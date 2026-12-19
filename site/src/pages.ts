@@ -176,6 +176,34 @@ ${faqHtml}
 
 // ------------------------------------------------------------------ models
 
+function breadcrumbs(cfg: SiteConfig, ...trail: [string, string][]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [[cfg.brand, '/'], ...trail].map(([name, path], i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: cfg.siteUrl + path,
+    })),
+  };
+}
+
+function datasetHead(cfg: SiteConfig, data: SiteData, path: string, name: string, description: string, file: string) {
+  return jsonLd([
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: `${cfg.brand} ${name}`,
+      description,
+      url: cfg.siteUrl + path,
+      creator: { '@type': 'Organization', name: cfg.brand },
+      dateModified: data.generatedAt.slice(0, 10),
+      distribution: [cfg.apiUrl + '/feed/', cfg.siteUrl + '/data/'].map((base) => ({
+        '@type': 'DataDownload', contentUrl: base + file, encodingFormat: 'application/json',
+      })),
+    },
+    breadcrumbs(cfg, [name, path]),
+  ]);
+}
+
 export function modelsIndex(cfg: SiteConfig, data: SiteData): Page {
   const today = data.generatedAt.slice(0, 10);
   const byProvider = new Map<string, DeprecationEntry[]>();
@@ -187,11 +215,13 @@ export function modelsIndex(cfg: SiteConfig, data: SiteData): Page {
 <div class="table-wrap"><table>${MODEL_TABLE_HEAD}<tbody>${modelRows(list, today)}</tbody></table></div>`,
     )
     .join('\n');
+  const description = `Official shutdown and retirement dates for ${data.deprecations.length} model IDs, with replacements where available.`;
   return {
     path: '/models/',
     html: layout(cfg, {
       title: `Model shutdown dates and replacements | ${cfg.brand}`,
-      description: `Official shutdown and retirement dates for ${data.deprecations.length} model IDs across OpenAI, Anthropic, Google, AWS Bedrock, Azure OpenAI, Mistral and Cohere.`,
+      description,
+      head: datasetHead(cfg, data, '/models/', 'model shutdown dates', description, 'deprecations.json'),
       path: '/models/',
       body: `<h1>Model shutdown dates</h1>
 <p class="lede">Every model ID with a published retirement date, taken from official provider documentation. Status is relative to ${humanDate(today)}.</p>
@@ -293,11 +323,13 @@ export function licencesIndex(cfg: SiteConfig, data: SiteData): Page {
   const table = data.licenceFlips.length
     ? `<div class="table-wrap"><table>${FLIP_TABLE_HEAD}<tbody>${flipRows(data.licenceFlips)}</tbody></table></div>`
     : '<p class="muted">No licence changes recorded yet.</p>';
+  const description = 'Packages on npm, PyPI and crates.io whose licence changed between versions, with exact versions and SPDX identifiers.';
   return {
     path: '/licences/',
     html: layout(cfg, {
       title: `Dependency licence changes | ${cfg.brand}`,
-      description: 'Packages on npm, PyPI and crates.io whose licence changed between versions, with exact versions and SPDX identifiers.',
+      description,
+      head: datasetHead(cfg, data, '/licences/', 'dependency licence changes', description, 'licence-flips.json'),
       path: '/licences/',
       body: `<h1>Dependency licence changes</h1>
 <p class="lede">Packages whose declared SPDX licence changed between consecutive releases, detected from registry metadata. High severity means a move from a permissive licence to copyleft, source-available or proprietary terms.</p>
@@ -374,6 +406,10 @@ export function breakingIndex(cfg: SiteConfig, data: SiteData): Page {
       title: `What breaks each month | ${cfg.brand}`,
       description: 'Monthly calendar of model shutdowns and dependency licence changes.',
       path: '/breaking/',
+      head: jsonLd([
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'What breaks each month', url: cfg.siteUrl + '/breaking/' },
+        breadcrumbs(cfg, ['Breaking', '/breaking/']),
+      ]),
       body: `<h1>What breaks each month</h1><ul class="months">${items}</ul>`,
     }),
   };
@@ -399,6 +435,10 @@ ${flips.length ? `<div class="table-wrap"><table>${FLIP_TABLE_HEAD}<tbody>${flip
       title: `What breaks in ${name}: model shutdowns and licence changes | ${cfg.brand}`,
       description: `Model retirements and dependency licence changes in ${name}.`,
       path,
+      head: jsonLd([
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `What breaks in ${name}`, url: cfg.siteUrl + path },
+        breadcrumbs(cfg, ['Breaking', '/breaking/'], [name, path]),
+      ]),
       body,
     }),
   };
@@ -406,13 +446,28 @@ ${flips.length ? `<div class="table-wrap"><table>${FLIP_TABLE_HEAD}<tbody>${flip
 
 // ------------------------------------------------------------------ docs
 
-export function docsPage(cfg: SiteConfig, docsHtml: string, toc: { id: string; text: string }[]): Page {
+export function docsPage(cfg: SiteConfig, docsHtml: string, toc: { id: string; text: string }[], faqHtml: string): Page {
+  const plainText = (html: string) => html.replace(/<[^>]+>/g, '')
+    .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'").replaceAll('&amp;', '&');
+  const questions = Array.from(faqHtml.matchAll(/<h2 [^>]*>(.*?)<\/h2>\s*<p>(.*?)<\/p>/g),
+    ([, question, answer]) => ({
+      '@type': 'Question', name: plainText(question),
+      acceptedAnswer: { '@type': 'Answer', text: plainText(answer) },
+    }));
+  const article = {
+    '@context': 'https://schema.org', '@type': 'TechArticle',
+    headline: `${cfg.brand} documentation`, url: cfg.siteUrl + '/docs/',
+  };
   return {
     path: '/docs/',
     html: layout(cfg, {
       title: `Documentation | ${cfg.brand}`,
       description: 'Set up the Action, understand rule codes, verify the Ed25519 feed signature and use licence keys on private repositories.',
       path: '/docs/',
+      head: jsonLd(questions.length ? [article, {
+        '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions,
+      }] : article),
       body: `<div class="docs"><aside class="toc"><ul>${toc.map((t) => `<li><a href="#${t.id}">${h(t.text.replace(/`/g, ''))}</a></li>`).join('')}</ul></aside><article>${docsHtml}</article></div>`,
     }),
   };
