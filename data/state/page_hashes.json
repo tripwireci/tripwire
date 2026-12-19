@@ -1,0 +1,7 @@
+{
+  "anthropic": "76ca534423e5c67b71b4fa2f4780e20fb91cd2cf4caef6f5d7823de758f5baec",
+  "aws_bedrock": "74f6da15bf31d34e4fd94305cbcf205282bce119d547f01de91bc94b8c062da3",
+  "google": "c949d881435defbbd4f70e1aaae2f3317ee18df749f2f2f19be75505bce9f6f9",
+  "mistral": "1fe98fa3c8fd0235f39adebaa13884cc9d5b85c0ddf7375ea32b49b5c9d9f87a",
+  "openai": "42b033ecfbfad15fbb447f08593dad148b07dc66ef8291909a1ad37af1a85457"
+}

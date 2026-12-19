@@ -1,0 +1,37 @@
+name = "tripwire-api"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# Production API hostname on zone tripwireci.com.
+routes = [{ pattern = "api.tripwireci.com", custom_domain = true }]
+
+[[kv_namespaces]]
+binding = "LICENCES_KV"
+id = "774715f3ae8c434ebb90ede5186149e9"
+
+[[r2_buckets]]
+binding = "FEED_BUCKET"
+bucket_name = "tripwire-feed"
+
+[vars]
+SITE_URL = "https://tripwireci.com"
+API_URL = "https://api.tripwireci.com"
+SUPPORT_EMAIL = "support@tripwireci.com"
+FROM_EMAIL = "Tripwire <hello@tripwireci.com>"
+EMAIL_PROVIDER = "resend"          # resend | postmark | log
+PRICE_SOLO_AMOUNT = "1200"         # minor units (pence)
+PRICE_TEAM_AMOUNT = "3900"
+CURRENCY = "gbp"
+SOLO_REPO_LIMIT = "10"
+TEAM_REPO_LIMIT = "50"
+FEED_REQUIRE_KEY = "false"         # "true" gates the raw JSON feeds to Team keys
+
+# Optional price IDs if lookup keys are not solo, team or tripwire_<plan>_monthly
+# STRIPE_SOLO_PRICE_ID = "price_..."
+# STRIPE_TEAM_PRICE_ID = "price_..."
+
+# Secrets (set with `wrangler secret put <NAME>`):
+#   STRIPE_WEBHOOK_SECRET  whsec_...
+#   STRIPE_SECRET_KEY      read access to subscriptions
+#   EMAIL_API_KEY          transactional email provider key
+#   ADMIN_TOKEN            bearer token for the support queue endpoints

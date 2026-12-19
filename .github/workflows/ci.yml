@@ -1,0 +1,57 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python 3.13 .venv && uv sync
+      - run: .venv/bin/python -m pytest
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci || npm install
+      - run: npm run build -w action
+      - run: npm run typecheck
+      - run: npm test
+
+  action-self-test:
+    runs-on: ubuntu-latest
+    needs: [pipeline, node]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+      - name: Sign the seed bundle with a throwaway key
+        run: |
+          uv venv --python 3.13 .venv && uv sync
+          .venv/bin/python -m pipeline.bundle_signer init-keys --force
+          .venv/bin/python -m pipeline.bundle_signer publish --out-dir /tmp/feed
+      - run: npm ci || npm install
+      - run: npm run build -w action
+      - name: Run the Action against the canary repository
+        id: scan
+        uses: ./action
+        continue-on-error: true
+        with:
+          bundle-path: /tmp/feed/bundle.json
+          public-key: /tmp/feed/public-key.pem
+          scan-path: canary
+      - name: Expect findings
+        run: test "${{ steps.scan.outputs.errors }}" -gt 0

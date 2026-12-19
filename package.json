@@ -1,0 +1,28 @@
+{
+  "name": "tripwire-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tripwire: signed model-shutdown and licence-change feed with a local-only GitHub Action.",
+  "author": "Tripwire Maintainers",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "action",
+    "worker",
+    "site"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "npm run build -w action && npm run build -w site",
+    "test": "npm test -w action && npm test -w worker && npm test -w site",
+    "typecheck": "npm run typecheck -w action && npm run typecheck -w worker && npm run typecheck -w site"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

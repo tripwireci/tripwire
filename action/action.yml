@@ -1,0 +1,60 @@
+name: Tripwire
+description: Fail CI before a model shutdown or a dependency licence change breaks production. Your code never leaves the runner.
+author: Tripwire Maintainers
+branding:
+  icon: alert-triangle
+  color: orange
+
+inputs:
+  licence-key:
+    description: Licence key for private repositories (Solo or Team plan). Not needed for public repositories.
+    required: false
+    default: ""
+  bundle-url:
+    description: URL of the signed feed bundle. The detached signature is fetched from the same path with a .sig extension.
+    required: false
+    default: "https://api.tripwireci.com/feed/bundle.json"
+  bundle-path:
+    description: Local path to bundle.json (with bundle.sig next to it) for offline or air-gapped runs. Overrides bundle-url.
+    required: false
+    default: ""
+  public-key:
+    description: Ed25519 public key (PEM or 64-char hex) used to verify the bundle. Defaults to the key embedded in this release.
+    required: false
+    default: ""
+  api-url:
+    description: Base URL of the licence verification API.
+    required: false
+    default: "https://api.tripwireci.com"
+  warn-days:
+    description: Comma-separated warning windows in days before a model shutdown.
+    required: false
+    default: "90,30,7"
+  fail-on-shutdown:
+    description: Fail the job when a referenced model is already past its shutdown date.
+    required: false
+    default: "true"
+  fail-on-licence-flip:
+    description: Fail the job when a pinned dependency version is at or past a high or medium severity licence change.
+    required: false
+    default: "true"
+  scan-path:
+    description: Directory to scan.
+    required: false
+    default: "."
+  docs-base-url:
+    description: Base URL used for documentation links in annotations.
+    required: false
+    default: "https://tripwireci.com"
+
+outputs:
+  errors:
+    description: Number of error findings.
+  warnings:
+    description: Number of warning findings.
+  findings:
+    description: Total number of findings, including notices.
+
+runs:
+  using: node24
+  main: dist/index.js

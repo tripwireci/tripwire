@@ -1,0 +1,4 @@
+# Canary Python dependencies
+requests==2.32.3
+tw-canary-queue==2.0.1  # past the licence change
+anthropic>=0.40

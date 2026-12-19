@@ -1,0 +1,20 @@
+{
+  "name": "tripwire-action",
+  "version": "1.0.0",
+  "description": "Fail CI before a model shutdown or a dependency licence change breaks production. Runs entirely on your runner.",
+  "author": "Tripwire Maintainers",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "tripwire-scan": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "files": ["dist", "action.yml", "README.md"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "keywords": ["github-action", "deprecation", "model-shutdown", "licence", "license", "spdx", "ci"]
+}

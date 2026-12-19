@@ -1,0 +1,25 @@
+{
+  "_comment": "Test fixture shared by the pipeline, action and site test suites. Licence-flip packages are fictional (tw-canary-*).",
+  "deprecations": [
+    {"provider": "openai", "model_id": "text-davinci-003", "shutdown_date": "2024-01-04", "deprecated_date": "2023-07-06", "replacement": "gpt-3.5-turbo-instruct", "source_url": "https://platform.openai.com/docs/deprecations", "notes": null},
+    {"provider": "openai", "model_id": "gpt-4-32k", "shutdown_date": "2025-06-06", "deprecated_date": "2024-06-06", "replacement": "gpt-4o", "source_url": "https://platform.openai.com/docs/deprecations", "notes": null},
+    {"provider": "openai", "model_id": "gpt-4.5-preview", "shutdown_date": "2025-07-14", "deprecated_date": "2025-04-14", "replacement": "gpt-4.1", "source_url": "https://platform.openai.com/docs/deprecations", "notes": null},
+    {"provider": "openai", "model_id": "o1-preview", "shutdown_date": "2025-07-28", "deprecated_date": "2025-04-28", "replacement": "o3", "source_url": "https://platform.openai.com/docs/deprecations", "notes": null},
+    {"provider": "anthropic", "model_id": "claude-2.1", "shutdown_date": "2025-07-21", "deprecated_date": "2025-01-21", "replacement": "claude-sonnet-4-20250514", "source_url": "https://docs.claude.com/en/docs/about-claude/model-deprecations", "notes": null},
+    {"provider": "anthropic", "model_id": "claude-3-sonnet-20240229", "shutdown_date": "2025-07-21", "deprecated_date": "2025-01-21", "replacement": "claude-sonnet-4-20250514", "source_url": "https://docs.claude.com/en/docs/about-claude/model-deprecations", "notes": null},
+    {"provider": "anthropic", "model_id": "claude-3-5-sonnet-20241022", "shutdown_date": "2025-10-22", "deprecated_date": "2025-08-13", "replacement": "claude-sonnet-4-5-20250929", "source_url": "https://docs.claude.com/en/docs/about-claude/model-deprecations", "notes": null},
+    {"provider": "anthropic", "model_id": "claude-3-opus-20240229", "shutdown_date": "2026-01-05", "deprecated_date": "2025-06-30", "replacement": "claude-opus-4-1-20250805", "source_url": "https://docs.claude.com/en/docs/about-claude/model-deprecations", "notes": null},
+    {"provider": "google", "model_id": "gemini-1.5-pro-002", "shutdown_date": "2025-09-24", "deprecated_date": null, "replacement": "gemini-2.5-pro", "source_url": "https://ai.google.dev/gemini-api/docs/deprecations", "notes": null},
+    {"provider": "aws_bedrock", "model_id": "anthropic.claude-v2:1", "shutdown_date": "2025-07-21", "deprecated_date": null, "replacement": "anthropic.claude-sonnet-4-20250514-v1:0", "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html", "notes": null},
+    {"provider": "azure_openai", "model_id": "gpt-35-turbo-0613", "shutdown_date": "2025-02-13", "deprecated_date": null, "replacement": "gpt-4o-mini", "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-retirements", "notes": null},
+    {"provider": "mistral", "model_id": "open-mixtral-8x22b", "shutdown_date": "2025-03-30", "deprecated_date": "2024-11-25", "replacement": "mistral-small-latest", "source_url": "https://docs.mistral.ai/getting-started/models/models_overview/", "notes": null},
+    {"provider": "cohere", "model_id": "command", "shutdown_date": "2025-09-15", "deprecated_date": null, "replacement": "command-a-03-2025", "source_url": "https://docs.cohere.com/docs/deprecations", "notes": null}
+  ],
+  "licence_flips": [
+    {"ecosystem": "npm", "package": "tw-canary-gridkit", "from_version": "2.4.1", "to_version": "3.0.0", "from_licence": "MIT", "to_licence": "BUSL-1.1", "detected_date": "2025-05-02", "severity": "high", "source_url": "https://www.npmjs.com/package/tw-canary-gridkit/v/3.0.0", "notes": "permissive -> source_available"},
+    {"ecosystem": "npm", "package": "tw-canary-auth", "from_version": "1.0.0", "to_version": "1.1.0", "from_licence": "ISC", "to_licence": "MPL-2.0", "detected_date": "2025-04-11", "severity": "medium", "source_url": "https://www.npmjs.com/package/tw-canary-auth/v/1.1.0", "notes": "permissive -> weak_copyleft"},
+    {"ecosystem": "npm", "package": "tw-canary-charts", "from_version": "4.1.0", "to_version": "4.2.0", "from_licence": "MIT", "to_licence": "Apache-2.0", "detected_date": "2025-03-20", "severity": "info", "source_url": "https://www.npmjs.com/package/tw-canary-charts/v/4.2.0", "notes": "permissive -> permissive"},
+    {"ecosystem": "pypi", "package": "tw-canary-queue", "from_version": "1.9.0", "to_version": "2.0.0", "from_licence": "Apache-2.0", "to_licence": "SSPL-1.0", "detected_date": "2025-05-14", "severity": "high", "source_url": "https://pypi.org/project/tw-canary-queue/2.0.0/", "notes": "permissive -> source_available"},
+    {"ecosystem": "crates", "package": "tw-canary-vector", "from_version": "0.8.3", "to_version": "0.9.0", "from_licence": "Apache-2.0 OR MIT", "to_licence": "Elastic-2.0", "detected_date": "2025-05-20", "severity": "high", "source_url": "https://crates.io/crates/tw-canary-vector/0.9.0", "notes": "permissive -> source_available"}
+  ]
+}

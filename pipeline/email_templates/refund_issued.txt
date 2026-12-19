@@ -1,0 +1,10 @@
+Hello,
+
+Thanks for getting in touch. We have issued a full refund of your most recent Tripwire payment and cancelled your subscription. Refunds usually appear on your statement within 5 to 10 working days.
+
+Your licence key has been deactivated. Public repositories can keep using the free tier of the Action with no key at all.
+
+If you would like to come back later, you can subscribe again at any time from {site_url}/#pricing.
+
+Tripwire Support
+{support_email}

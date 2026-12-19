@@ -1,0 +1,17 @@
+{
+  "name": "tripwire-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "author": "Tripwire Maintainers",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

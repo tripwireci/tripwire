@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+site/public/
+worker/.wrangler/
+*.tsbuildinfo
+
+# Secrets
+keys/*
+!keys/.gitkeep
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Runtime state
+data/state/*.lock
+queue/
+.logs/

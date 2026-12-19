@@ -1,0 +1,89 @@
+name: backup-pipeline
+# Runs after the primary host's daily windows. If the published heartbeat is
+# older than the threshold, run the deterministic jobs (licence scan, re-sign,
+# publish) from here. Deprecation extraction stays on the primary host; the
+# previous verified deprecation entries are carried forward unchanged.
+on:
+  schedule:
+    - cron: '30 7 * * *'
+    - cron: '30 19 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run the jobs even if the heartbeat is fresh
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup-pipeline
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      stale: ${{ steps.hb.outputs.stale }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python 3.13 .venv && uv sync
+      - id: hb
+        env:
+          SITE_URL: ${{ vars.TRIPWIRE_SITE_URL || 'https://tripwireci.com' }}
+        run: |
+          mkdir -p /tmp/hb
+          if curl -fsSL "$SITE_URL/data/heartbeat.json" -o /tmp/hb/heartbeat.json; then
+            if .venv/bin/python -m pipeline.heartbeat check --file /tmp/hb/heartbeat.json --job licences --max-age-hours 26; then
+              echo "stale=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "stale=true" >> "$GITHUB_OUTPUT"
+
+  run-deterministic-jobs:
+    needs: check
+    if: needs.check.outputs.stale == 'true' || inputs.force
+    runs-on: ubuntu-latest
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: uv venv --python 3.13 .venv && uv sync
+      - name: Licence scan
+        run: .venv/bin/python -m pipeline.licence_scanner
+      - name: Sign and verify bundle
+        env:
+          TRIPWIRE_SIGNING_KEY: ${{ secrets.TRIPWIRE_SIGNING_KEY }}
+        run: |
+          test -n "$TRIPWIRE_SIGNING_KEY" || { echo "TRIPWIRE_SIGNING_KEY secret not set"; exit 1; }
+          .venv/bin/python -m pipeline.bundle_signer publish
+          .venv/bin/python -m pipeline.bundle_signer verify
+          .venv/bin/python -m pipeline.heartbeat beat --job licences
+      - name: Build site
+        run: |
+          npm ci || npm install
+          npm run build -w site
+      - name: Deploy feed and site
+        if: env.HAS_CLOUDFLARE == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          for f in bundle.json bundle.sig deprecations.json licence-flips.json public-key.pem heartbeat.json; do
+            npx --yes wrangler r2 object put "tripwire-feed/$f" --file "data/$f" --remote
+          done
+          npx --yes wrangler pages deploy site/public --project-name tripwire
+      - name: Commit refreshed state
+        run: |
+          git config user.name "Tripwire Maintainers"
+          git config user.email "maintainers@tripwireci.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Backup pipeline: refresh licence state and bundle"
+          git push

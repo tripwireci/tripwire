@@ -1,0 +1,13 @@
+{
+  "name": "tripwire-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "author": "Tripwire Maintainers",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node src/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

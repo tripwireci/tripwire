@@ -1,0 +1,72 @@
+{
+  "mismatched": [
+    {
+      "a": [
+        "c4ai-aya-expanse-8b",
+        "2026-04-04",
+        null
+      ],
+      "b": [
+        "c4ai-aya-expanse-8b",
+        "2026-04-04",
+        "command-r7b-12-2024"
+      ],
+      "model_id": "c4ai-aya-expanse-8b"
+    },
+    {
+      "a": [
+        "c4ai-aya-vision-8b",
+        "2026-04-04",
+        null
+      ],
+      "b": [
+        "c4ai-aya-vision-8b",
+        "2026-04-04",
+        "command-r7b-12-2024"
+      ],
+      "model_id": "c4ai-aya-vision-8b"
+    },
+    {
+      "a": [
+        "embed-english-light-v2.0",
+        "2026-04-04",
+        null
+      ],
+      "b": [
+        "embed-english-light-v2.0",
+        "2026-04-04",
+        "embed-english-v3.0"
+      ],
+      "model_id": "embed-english-light-v2.0"
+    },
+    {
+      "a": [
+        "embed-english-v2.0",
+        "2026-04-04",
+        null
+      ],
+      "b": [
+        "embed-english-v2.0",
+        "2026-04-04",
+        "embed-english-v3.0"
+      ],
+      "model_id": "embed-english-v2.0"
+    },
+    {
+      "a": [
+        "embed-multilingual-v2.0",
+        "2026-04-04",
+        null
+      ],
+      "b": [
+        "embed-multilingual-v2.0",
+        "2026-04-04",
+        "embed-multilingual-v3.0"
+      ],
+      "model_id": "embed-multilingual-v2.0"
+    }
+  ],
+  "only_a": [],
+  "only_b": [],
+  "provider": "cohere"
+}

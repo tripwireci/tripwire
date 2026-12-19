@@ -1,0 +1,6 @@
+routing:
+  default: gpt-4o
+  fallback_model: open-mixtral-8x22b
+  azure:
+    deployment: gpt-35-turbo-0613
+    api_version: "2024-02-01"

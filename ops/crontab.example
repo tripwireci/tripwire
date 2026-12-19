@@ -1,0 +1,18 @@
+# Tripwire pipeline host (all times UTC). Install with: crontab ops/crontab.example
+# Adjust TRIPWIRE_ROOT to the checkout location.
+CRON_TZ=UTC
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin:/home/box/.local/bin
+TRIPWIRE_ROOT=/workspace/tripwire
+
+# 03:00 deterministic licence-flip scan
+0 3 * * *   $TRIPWIRE_ROOT/ops/run-daily-licences.sh
+
+# 06:00 official deprecation page watcher
+0 6 * * *   $TRIPWIRE_ROOT/ops/run-daily-deprecations.sh
+
+# Every 6 hours: support queue
+15 */6 * * * $TRIPWIRE_ROOT/ops/run-support-triage.sh
+
+# Hourly heartbeat freshness check (logs only; the backup workflow acts on staleness)
+30 * * * *  cd $TRIPWIRE_ROOT && .venv/bin/python -m pipeline.heartbeat check --max-age-hours 72 >> .logs/heartbeat.log 2>&1

@@ -1,0 +1,8 @@
+Hello,
+
+Thanks for getting in touch. Your most recent payment was more than {window_days} days ago, which is outside our refund window, so we have set your subscription to cancel at the end of the current billing period instead. You will not be charged again, and your licence key keeps working until {period_end}.
+
+Our refund policy is described at {site_url}/docs/#billing.
+
+Tripwire Support
+{support_email}

@@ -1,0 +1,8 @@
+Hello,
+
+Thanks for getting in touch. We could not find a Tripwire subscription for this email address, and our documentation does not cover your question in enough detail to give you a reliable answer.
+
+The full documentation is at {site_url}/docs/. If you subscribed with a different email address, please reply from that address and we will look again.
+
+Tripwire Support
+{support_email}
