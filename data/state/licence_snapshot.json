@@ -61,13 +61,13 @@
   },
   "crates:surrealdb": {
     "licence": "non-standard",
-    "published": "2026-12-18",
-    "version": "4.1.2"
+    "published": "2026-12-22",
+    "version": "4.1.4"
   },
   "crates:tokio": {
     "licence": "MIT",
-    "published": "2026-12-11",
-    "version": "1.54.2"
+    "published": "2026-12-20",
+    "version": "1.55.0"
   },
   "crates:tracing": {
     "licence": "MIT",
@@ -91,18 +91,18 @@
   },
   "npm:@sentry/browser": {
     "licence": "MIT",
-    "published": "2026-12-17",
-    "version": "11.28.0"
+    "published": "2026-12-21",
+    "version": "11.29.0"
   },
   "npm:@sentry/core": {
     "licence": "MIT",
-    "published": "2026-12-17",
-    "version": "11.28.0"
+    "published": "2026-12-21",
+    "version": "11.29.0"
   },
   "npm:@sentry/node": {
     "licence": "MIT",
-    "published": "2026-12-17",
-    "version": "11.28.0"
+    "published": "2026-12-21",
+    "version": "11.29.0"
   },
   "npm:ag-grid-community": {
     "licence": "MIT",
@@ -126,8 +126,8 @@
   },
   "npm:bullmq": {
     "licence": "MIT",
-    "published": "2026-12-18",
-    "version": "6.7.16"
+    "published": "2026-12-19",
+    "version": "6.9.0"
   },
   "npm:date-fns": {
     "licence": "MIT",
@@ -136,8 +136,8 @@
   },
   "npm:directus": {
     "licence": "LicenseRef-See-File",
-    "published": "2026-11-18",
-    "version": "12.7.0"
+    "published": "2026-12-21",
+    "version": "12.8.0"
   },
   "npm:drizzle-orm": {
     "licence": "Apache-2.0",
@@ -206,8 +206,8 @@
   },
   "npm:mongodb": {
     "licence": "Apache-2.0",
-    "published": "2026-12-16",
-    "version": "7.10.1"
+    "published": "2026-12-21",
+    "version": "8.0.0"
   },
   "npm:mongoose": {
     "licence": "MIT",
@@ -216,18 +216,18 @@
   },
   "npm:n8n": {
     "licence": "LicenseRef-See-File",
-    "published": "2026-12-18",
-    "version": "2.50.16"
+    "published": "2026-12-22",
+    "version": "2.50.18"
   },
   "npm:n8n-core": {
     "licence": "LicenseRef-See-File",
-    "published": "2026-12-18",
-    "version": "3.7.3"
+    "published": "2026-12-22",
+    "version": "3.8.0"
   },
   "npm:n8n-workflow": {
     "licence": "LicenseRef-See-File",
-    "published": "2026-12-18",
-    "version": "3.7.2"
+    "published": "2026-12-22",
+    "version": "3.8.0"
   },
   "npm:next": {
     "licence": "MIT",
@@ -291,13 +291,13 @@
   },
   "npm:vite": {
     "licence": "MIT",
-    "published": "2026-12-15",
-    "version": "8.4.4"
+    "published": "2026-12-21",
+    "version": "8.4.5"
   },
   "npm:webpack": {
     "licence": "MIT",
-    "published": "2026-12-18",
-    "version": "5.114.1"
+    "published": "2026-12-21",
+    "version": "5.114.2"
   },
   "npm:zod": {
     "licence": "MIT",
@@ -306,8 +306,8 @@
   },
   "pypi:anthropic": {
     "licence": "Apache-2.0",
-    "published": "2026-12-18",
-    "version": "2.23.0"
+    "published": "2026-12-21",
+    "version": "2.24.0"
   },
   "pypi:celery": {
     "licence": "BSD-3-Clause",
@@ -326,8 +326,8 @@
   },
   "pypi:fastapi": {
     "licence": "MIT",
-    "published": "2026-12-17",
-    "version": "0.168.3"
+    "published": "2026-12-21",
+    "version": "0.168.4"
   },
   "pypi:flask": {
     "licence": "BSD-3-Clause",
@@ -341,8 +341,8 @@
   },
   "pypi:langchain": {
     "licence": "MIT",
-    "published": "2026-12-15",
-    "version": "1.7.0"
+    "published": "2026-12-21",
+    "version": "1.7.1"
   },
   "pypi:numpy": {
     "licence": "0BSD AND BSD-3-Clause AND CC0-1.0 AND MIT AND Zlib",
@@ -401,8 +401,8 @@
   },
   "pypi:streamlit": {
     "licence": "Apache-2.0",
-    "published": "2026-12-01",
-    "version": "1.68.0"
+    "published": "2026-12-21",
+    "version": "1.69.0"
   },
   "pypi:uvicorn": {
     "licence": "BSD-3-Clause",

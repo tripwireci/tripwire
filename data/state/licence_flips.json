@@ -245,9 +245,9 @@
       "ecosystem": "npm",
       "from_licence": "MIT",
       "from_version": "3.0.6",
-      "notes": "permissive -> proprietary",
+      "notes": "Licence file needs review.",
       "package": "strapi",
-      "severity": "high",
+      "severity": "medium",
       "source_url": "https://www.npmjs.com/package/strapi/v/3.1.0",
       "to_licence": "LicenseRef-See-File",
       "to_version": "3.1.0"
@@ -377,9 +377,9 @@
       "ecosystem": "npm",
       "from_licence": "BUSL-1.1",
       "from_version": "11.17.4",
-      "notes": "source_available -> proprietary",
+      "notes": "Licence file needs review.",
       "package": "directus",
-      "severity": "high",
+      "severity": "medium",
       "source_url": "https://www.npmjs.com/package/directus/v/12.0.0",
       "to_licence": "LicenseRef-See-File",
       "to_version": "12.0.0"
@@ -398,5 +398,7 @@
     }
   ],
   "history_version": 4,
-  "last_verified": "2026-12-18T23:11:24Z"
+  "last_attempted": "2026-12-22T15:15:45Z",
+  "last_verified": "2026-12-22T15:15:45Z",
+  "outcome": "verified"
 }

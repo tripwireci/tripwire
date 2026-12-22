@@ -1730,6 +1730,13 @@
         ],
         "licence": "Apache-2.0"
       },
+      "2.24.0": {
+        "artifacts": [
+          "anthropic-2.24.0-py3-none-any.whl",
+          "anthropic-2.24.0.tar.gz"
+        ],
+        "licence": "Apache-2.0"
+      },
       "2.3.0": {
         "artifacts": [
           "anthropic-2.3.0-py3-none-any.whl",
@@ -8283,6 +8290,13 @@
         ],
         "licence": "MIT"
       },
+      "0.168.4": {
+        "artifacts": [
+          "fastapi-0.168.4-py3-none-any.whl",
+          "fastapi-0.168.4.tar.gz"
+        ],
+        "licence": "MIT"
+      },
       "0.17.0": {
         "artifacts": [
           "fastapi-0.17.0-py3-none-any.whl",
@@ -13545,6 +13559,13 @@
         "artifacts": [
           "langchain-1.7.0-py3-none-any.whl",
           "langchain-1.7.0.tar.gz"
+        ],
+        "licence": "MIT"
+      },
+      "1.7.1": {
+        "artifacts": [
+          "langchain-1.7.1-py3-none-any.whl",
+          "langchain-1.7.1.tar.gz"
         ],
         "licence": "MIT"
       }
@@ -49785,6 +49806,13 @@
         "artifacts": [
           "streamlit-1.68.0-py3-none-any.whl",
           "streamlit-1.68.0.tar.gz"
+        ],
+        "licence": "Apache-2.0"
+      },
+      "1.69.0": {
+        "artifacts": [
+          "streamlit-1.69.0-py3-none-any.whl",
+          "streamlit-1.69.0.tar.gz"
         ],
         "licence": "Apache-2.0"
       },
