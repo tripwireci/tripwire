@@ -1737,6 +1737,13 @@
         ],
         "licence": "Apache-2.0"
       },
+      "2.25.0": {
+        "artifacts": [
+          "anthropic-2.25.0-py3-none-any.whl",
+          "anthropic-2.25.0.tar.gz"
+        ],
+        "licence": "Apache-2.0"
+      },
       "2.3.0": {
         "artifacts": [
           "anthropic-2.3.0-py3-none-any.whl",
@@ -21799,6 +21806,27 @@
         ],
         "licence": "Apache-2.0"
       },
+      "3.75.0": {
+        "artifacts": [
+          "openai-3.75.0-py3-none-any.whl",
+          "openai-3.75.0.tar.gz"
+        ],
+        "licence": "Apache-2.0"
+      },
+      "3.76.0": {
+        "artifacts": [
+          "openai-3.76.0-py3-none-any.whl",
+          "openai-3.76.0.tar.gz"
+        ],
+        "licence": "Apache-2.0"
+      },
+      "3.76.1": {
+        "artifacts": [
+          "openai-3.76.1-py3-none-any.whl",
+          "openai-3.76.1.tar.gz"
+        ],
+        "licence": "Apache-2.0"
+      },
       "3.8.0": {
         "artifacts": [
           "openai-3.8.0-py3-none-any.whl",
@@ -25237,6 +25265,13 @@
         "artifacts": [
           "psycopg-3.3.10-py3-none-any.whl",
           "psycopg-3.3.10.tar.gz"
+        ],
+        "licence": "LGPL-3.0-only"
+      },
+      "3.3.11": {
+        "artifacts": [
+          "psycopg-3.3.11-py3-none-any.whl",
+          "psycopg-3.3.11.tar.gz"
         ],
         "licence": "LGPL-3.0-only"
       },

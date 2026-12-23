@@ -2683,12 +2683,12 @@
       "source_url": "https://platform.openai.com/docs/deprecations"
     }
   ],
-  "generated_at": "2026-12-22T15:15:45Z",
+  "generated_at": "2026-12-23T23:48:59Z",
   "last_verified": {
     "anthropic": "2026-12-18T22:50:25Z",
     "aws_bedrock": "2026-12-18T22:53:03Z",
     "google": "2026-12-18T22:51:28Z",
-    "licence_flips": "2026-12-22T15:15:45Z",
+    "licence_flips": "2026-12-23T23:48:59Z",
     "mistral": "2026-12-18T22:53:36Z",
     "openai": "2026-12-18T22:44:14Z"
   },

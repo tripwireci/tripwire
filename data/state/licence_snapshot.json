@@ -61,8 +61,8 @@
   },
   "crates:surrealdb": {
     "licence": "non-standard",
-    "published": "2026-12-22",
-    "version": "4.1.4"
+    "published": "2026-12-23",
+    "version": "4.1.5"
   },
   "crates:tokio": {
     "licence": "MIT",
@@ -116,8 +116,8 @@
   },
   "npm:axios": {
     "licence": "MIT",
-    "published": "2026-12-02",
-    "version": "1.22.0"
+    "published": "2026-12-22",
+    "version": "1.23.0"
   },
   "npm:bull": {
     "licence": "MIT",
@@ -126,8 +126,8 @@
   },
   "npm:bullmq": {
     "licence": "MIT",
-    "published": "2026-12-19",
-    "version": "6.9.0"
+    "published": "2026-12-23",
+    "version": "6.9.1"
   },
   "npm:date-fns": {
     "licence": "MIT",
@@ -216,18 +216,18 @@
   },
   "npm:n8n": {
     "licence": "LicenseRef-See-File",
-    "published": "2026-12-22",
-    "version": "2.50.18"
+    "published": "2026-12-23",
+    "version": "2.50.19"
   },
   "npm:n8n-core": {
     "licence": "LicenseRef-See-File",
-    "published": "2026-12-22",
-    "version": "3.8.0"
+    "published": "2026-12-23",
+    "version": "3.8.1"
   },
   "npm:n8n-workflow": {
     "licence": "LicenseRef-See-File",
-    "published": "2026-12-22",
-    "version": "3.8.0"
+    "published": "2026-12-23",
+    "version": "3.8.1"
   },
   "npm:next": {
     "licence": "MIT",
@@ -236,8 +236,8 @@
   },
   "npm:nx": {
     "licence": "MIT",
-    "published": "2026-12-03",
-    "version": "24.1.1"
+    "published": "2026-12-23",
+    "version": "24.2.1"
   },
   "npm:pg": {
     "licence": "MIT",
@@ -246,8 +246,8 @@
   },
   "npm:prisma": {
     "licence": "Apache-2.0",
-    "published": "2026-10-15",
-    "version": "7.10.1"
+    "published": "2026-12-22",
+    "version": "8.0.1"
   },
   "npm:react": {
     "licence": "MIT",
@@ -306,8 +306,8 @@
   },
   "pypi:anthropic": {
     "licence": "Apache-2.0",
-    "published": "2026-12-21",
-    "version": "2.24.0"
+    "published": "2026-12-22",
+    "version": "2.25.0"
   },
   "pypi:celery": {
     "licence": "BSD-3-Clause",
@@ -351,8 +351,8 @@
   },
   "pypi:openai": {
     "licence": "Apache-2.0",
-    "published": "2026-12-18",
-    "version": "3.74.1"
+    "published": "2026-12-23",
+    "version": "3.76.1"
   },
   "pypi:pandas": {
     "licence": "BSD-3-Clause",
@@ -361,8 +361,8 @@
   },
   "pypi:psycopg": {
     "licence": "LGPL-3.0-only",
-    "published": "2026-12-08",
-    "version": "3.3.10"
+    "published": "2026-12-23",
+    "version": "3.3.11"
   },
   "pypi:pydantic": {
     "licence": "MIT",
