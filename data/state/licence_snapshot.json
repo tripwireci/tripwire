@@ -216,8 +216,8 @@
   },
   "npm:n8n": {
     "licence": "LicenseRef-See-File",
-    "published": "2026-12-23",
-    "version": "2.50.19"
+    "published": "2026-12-24",
+    "version": "2.50.20"
   },
   "npm:n8n-core": {
     "licence": "LicenseRef-See-File",
@@ -291,13 +291,13 @@
   },
   "npm:vite": {
     "licence": "MIT",
-    "published": "2026-12-21",
-    "version": "8.4.5"
+    "published": "2026-12-24",
+    "version": "8.4.6"
   },
   "npm:webpack": {
     "licence": "MIT",
-    "published": "2026-12-21",
-    "version": "5.114.2"
+    "published": "2026-12-24",
+    "version": "5.114.3"
   },
   "npm:zod": {
     "licence": "MIT",
