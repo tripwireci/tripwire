@@ -31,8 +31,8 @@
   },
   "crates:redis": {
     "licence": "BSD-3-Clause",
-    "published": "2026-12-12",
-    "version": "1.8.5"
+    "published": "2026-12-27",
+    "version": "1.8.6"
   },
   "crates:reqwest": {
     "licence": "Apache-2.0 OR MIT",
@@ -66,8 +66,8 @@
   },
   "crates:tokio": {
     "licence": "MIT",
-    "published": "2026-12-20",
-    "version": "1.55.0"
+    "published": "2026-12-27",
+    "version": "1.55.1"
   },
   "crates:tracing": {
     "licence": "MIT",
@@ -126,8 +126,8 @@
   },
   "npm:bullmq": {
     "licence": "MIT",
-    "published": "2026-12-25",
-    "version": "6.9.2"
+    "published": "2026-12-26",
+    "version": "6.9.3"
   },
   "npm:date-fns": {
     "licence": "MIT",
@@ -211,8 +211,8 @@
   },
   "npm:mongoose": {
     "licence": "MIT",
-    "published": "2026-12-15",
-    "version": "9.13.6"
+    "published": "2026-12-27",
+    "version": "9.13.7"
   },
   "npm:n8n": {
     "licence": "LicenseRef-See-File",
@@ -326,8 +326,8 @@
   },
   "pypi:fastapi": {
     "licence": "MIT",
-    "published": "2026-12-25",
-    "version": "0.168.5"
+    "published": "2026-12-27",
+    "version": "0.169.1"
   },
   "pypi:flask": {
     "licence": "BSD-3-Clause",

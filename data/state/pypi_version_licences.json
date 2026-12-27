@@ -8311,6 +8311,20 @@
         ],
         "licence": "MIT"
       },
+      "0.169.0": {
+        "artifacts": [
+          "fastapi-0.169.0-py3-none-any.whl",
+          "fastapi-0.169.0.tar.gz"
+        ],
+        "licence": "MIT"
+      },
+      "0.169.1": {
+        "artifacts": [
+          "fastapi-0.169.1-py3-none-any.whl",
+          "fastapi-0.169.1.tar.gz"
+        ],
+        "licence": "MIT"
+      },
       "0.17.0": {
         "artifacts": [
           "fastapi-0.17.0-py3-none-any.whl",
