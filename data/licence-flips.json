@@ -395,9 +395,21 @@
       "source_url": "https://pypi.org/project/anthropic/2.0.0/",
       "to_licence": "Apache-2.0",
       "to_version": "2.0.0"
+    },
+    {
+      "detected_date": "2026-12-29",
+      "ecosystem": "pypi",
+      "from_licence": "0BSD AND BSD-3-Clause AND CC0-1.0 AND MIT AND Zlib",
+      "from_version": "2.5.5",
+      "notes": "permissive -> permissive",
+      "package": "numpy",
+      "severity": "info",
+      "source_url": "https://pypi.org/project/numpy/2.6.0/",
+      "to_licence": "0BSD AND BSD-3-Clause AND CC0-1.0 AND MIT",
+      "to_version": "2.6.0"
     }
   ],
-  "generated_at": "2026-12-27T23:07:29Z",
-  "last_verified": "2026-12-27T23:07:28Z",
+  "generated_at": "2026-12-29T02:33:58Z",
+  "last_verified": "2026-12-29T02:33:58Z",
   "schema_version": "1.0"
 }

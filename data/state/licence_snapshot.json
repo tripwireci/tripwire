@@ -126,8 +126,8 @@
   },
   "npm:bullmq": {
     "licence": "MIT",
-    "published": "2026-12-26",
-    "version": "6.9.3"
+    "published": "2026-12-29",
+    "version": "6.9.4"
   },
   "npm:date-fns": {
     "licence": "MIT",
@@ -166,8 +166,8 @@
   },
   "npm:graphql": {
     "licence": "MIT",
-    "published": "2026-11-04",
-    "version": "17.1.0"
+    "published": "2026-12-29",
+    "version": "17.2.0"
   },
   "npm:highcharts": {
     "licence": "LicenseRef-https-www.highcharts.com-license",
@@ -296,8 +296,8 @@
   },
   "npm:webpack": {
     "licence": "MIT",
-    "published": "2026-12-25",
-    "version": "5.114.4"
+    "published": "2026-12-29",
+    "version": "5.114.5"
   },
   "npm:zod": {
     "licence": "MIT",
@@ -326,8 +326,8 @@
   },
   "pypi:fastapi": {
     "licence": "MIT",
-    "published": "2026-12-27",
-    "version": "0.169.1"
+    "published": "2026-12-28",
+    "version": "0.170.1"
   },
   "pypi:flask": {
     "licence": "BSD-3-Clause",
@@ -345,9 +345,9 @@
     "version": "1.7.1"
   },
   "pypi:numpy": {
-    "licence": "0BSD AND BSD-3-Clause AND CC0-1.0 AND MIT AND Zlib",
-    "published": "2026-11-15",
-    "version": "2.5.5"
+    "licence": "0BSD AND BSD-3-Clause AND CC0-1.0 AND MIT",
+    "published": "2026-12-28",
+    "version": "2.6.0"
   },
   "pypi:openai": {
     "licence": "Apache-2.0",
