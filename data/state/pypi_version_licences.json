@@ -8346,6 +8346,41 @@
         ],
         "licence": "MIT"
       },
+      "0.170.2": {
+        "artifacts": [
+          "fastapi-0.170.2-py3-none-any.whl",
+          "fastapi-0.170.2.tar.gz"
+        ],
+        "licence": "MIT"
+      },
+      "0.170.3": {
+        "artifacts": [
+          "fastapi-0.170.3-py3-none-any.whl",
+          "fastapi-0.170.3.tar.gz"
+        ],
+        "licence": "MIT"
+      },
+      "0.170.4": {
+        "artifacts": [
+          "fastapi-0.170.4-py3-none-any.whl",
+          "fastapi-0.170.4.tar.gz"
+        ],
+        "licence": "MIT"
+      },
+      "0.170.5": {
+        "artifacts": [
+          "fastapi-0.170.5-py3-none-any.whl",
+          "fastapi-0.170.5.tar.gz"
+        ],
+        "licence": "MIT"
+      },
+      "0.170.6": {
+        "artifacts": [
+          "fastapi-0.170.6-py3-none-any.whl",
+          "fastapi-0.170.6.tar.gz"
+        ],
+        "licence": "MIT"
+      },
       "0.18.0": {
         "artifacts": [
           "fastapi-0.18.0-py3-none-any.whl",
