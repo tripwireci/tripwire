@@ -8381,6 +8381,27 @@
         ],
         "licence": "MIT"
       },
+      "0.170.7": {
+        "artifacts": [
+          "fastapi-0.170.7-py3-none-any.whl",
+          "fastapi-0.170.7.tar.gz"
+        ],
+        "licence": "MIT"
+      },
+      "0.170.8": {
+        "artifacts": [
+          "fastapi-0.170.8-py3-none-any.whl",
+          "fastapi-0.170.8.tar.gz"
+        ],
+        "licence": "MIT"
+      },
+      "0.170.9": {
+        "artifacts": [
+          "fastapi-0.170.9-py3-none-any.whl",
+          "fastapi-0.170.9.tar.gz"
+        ],
+        "licence": "MIT"
+      },
       "0.18.0": {
         "artifacts": [
           "fastapi-0.18.0-py3-none-any.whl",
@@ -21973,6 +21994,13 @@
         "artifacts": [
           "openai-3.76.1-py3-none-any.whl",
           "openai-3.76.1.tar.gz"
+        ],
+        "licence": "Apache-2.0"
+      },
+      "3.77.0": {
+        "artifacts": [
+          "openai-3.77.0-py3-none-any.whl",
+          "openai-3.77.0.tar.gz"
         ],
         "licence": "Apache-2.0"
       },
