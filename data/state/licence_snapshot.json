@@ -1,8 +1,8 @@
 {
   "crates:anyhow": {
     "licence": "Apache-2.0 OR MIT",
-    "published": "2026-11-23",
-    "version": "1.0.105"
+    "published": "2027-01-01",
+    "version": "1.0.106"
   },
   "crates:axum": {
     "licence": "MIT",
@@ -216,8 +216,8 @@
   },
   "npm:n8n": {
     "licence": "LicenseRef-See-File",
-    "published": "2026-12-31",
-    "version": "2.50.23"
+    "published": "2027-01-01",
+    "version": "2.50.24"
   },
   "npm:n8n-core": {
     "licence": "LicenseRef-See-File",
@@ -326,8 +326,8 @@
   },
   "pypi:fastapi": {
     "licence": "MIT",
-    "published": "2026-12-31",
-    "version": "0.170.9"
+    "published": "2027-01-02",
+    "version": "0.170.10"
   },
   "pypi:flask": {
     "licence": "BSD-3-Clause",
